@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAW Group — CEO HQ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#030810;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#F2EDE4;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:210px;background:#05090F;border-right:1px solid rgba(192,145,50,0.15);flex-shrink:0;display:flex;flex-direction:column}
+.logo-block{padding:24px 18px 20px;border-bottom:1px solid rgba(192,145,50,0.15)}
+.logo-name{font-size:15px;font-weight:500;color:#F2EDE4;letter-spacing:0.5px}
+.logo-tag{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#C09132;font-family:monospace;margin-top:3px}
+.nav{padding:12px 0;flex:1}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;font-size:12px;color:rgba(242,237,228,0.4);cursor:pointer;border-left:2px solid transparent;transition:all 0.15s}
+.nav-item:hover{color:rgba(242,237,228,0.7);background:rgba(255,255,255,0.03)}
+.nav-item.active{color:#F2EDE4;background:rgba(192,145,50,0.08);border-left-color:#C09132}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0}
+.nav-divider{height:1px;background:rgba(242,237,228,0.05);margin:8px 18px}
+.sidebar-footer{padding:16px 18px;border-top:1px solid rgba(192,145,50,0.1)}
+.sidebar-footer-text{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(242,237,228,0.2);font-family:monospace}
+.main{flex:1;padding:28px 32px;overflow-y:auto}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.page-title{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#C09132;font-family:monospace;margin-bottom:6px}
+.page-sub{font-size:18px;font-weight:300;color:#F2EDE4;letter-spacing:-0.3px}
+.topbar-right{text-align:right}
+.live-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-family:monospace;color:rgba(242,237,228,0.35);letter-spacing:1px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#4CAF82;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.topbar-date{font-size:10px;font-family:monospace;color:rgba(242,237,228,0.2);margin-top:4px;text-align:right}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.kpi{background:#080D1A;border:0.5px solid rgba(192,145,50,0.18);border-radius:8px;padding:18px 16px}
+.kpi-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(192,145,50,0.55);font-family:monospace;margin-bottom:10px}
+.kpi-value{font-size:32px;font-weight:300;color:#F2EDE4;line-height:1;letter-spacing:-1px}
+.kpi-sub{font-size:11px;color:rgba(242,237,228,0.3);margin-top:6px}
+.kpi-up{color:#4CAF82}
+.kpi-warn{color:#EF9F27}
+.kpi-danger{color:#E24B4A}
+.kpi.danger-border{border-color:rgba(226,75,74,0.35)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.card{background:#080D1A;border:0.5px solid rgba(192,145,50,0.12);border-radius:8px;padding:18px 16px}
+.card-title{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#C09132;font-family:monospace;margin-bottom:14px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bar-name{font-size:11px;color:rgba(242,237,228,0.55);min-width:72px;white-space:nowrap}
+.bar-track{flex:1;height:5px;background:rgba(242,237,228,0.06);border-radius:3px}
+.bar-fill{height:5px;border-radius:3px}
+.bar-count{font-size:11px;font-family:monospace;color:rgba(242,237,228,0.4);min-width:20px;text-align:right}
+.aging-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid rgba(242,237,228,0.04)}
+.aging-row:last-child{border-bottom:none}
+.aging-label{font-size:12px;color:rgba(242,237,228,0.55)}
+.pill{font-size:10px;font-family:monospace;padding:3px 10px;border-radius:4px;font-weight:500}
+.pill-green{background:rgba(99,153,34,0.12);color:#97C459}
+.pill-amber{background:rgba(239,159,39,0.12);color:#EF9F27}
+.pill-red{background:rgba(226,75,74,0.12);color:#F09595}
+.risk-list{display:flex;flex-direction:column}
+.risk-item{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:0.5px solid rgba(242,237,228,0.04)}
+.risk-item:last-child{border-bottom:none}
+.rdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.rdot-red{background:#E24B4A}
+.rdot-amber{background:#EF9F27}
+.rdot-green{background:#4CAF82}
+.risk-title{font-size:12px;color:rgba(242,237,228,0.75);margin-bottom:3px;line-height:1.5}
+.risk-impact{font-size:10px;font-family:monospace;color:rgba(192,145,50,0.5);letter-spacing:0.5px}
+.footer{border-top:1px solid rgba(192,145,50,0.12);margin-top:8px;padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+.footer-left{font-size:9px;font-family:monospace;letter-spacing:1.5px;text-transform:uppercase;color:rgba(242,237,228,0.18)}
+.footer-right{font-size:9px;font-family:monospace;color:#C09132;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="sidebar">
+    <div class="logo-block">
+      <div class="logo-name">ATLAW Group</div>
+      <div class="logo-tag">CEO · HQ</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item active"><span class="nav-dot"></span>Command center</div>
+      <div class="nav-item"><span class="nav-dot"></span>Case tracker</div>
+      <div class="nav-item"><span class="nav-dot"></span>Advocate workload</div>
+      <div class="nav-divider"></div>
+      <div class="nav-item"><span class="nav-dot"></span>Demands &amp; RFPs</div>
+      <div class="nav-item"><span class="nav-dot"></span>Financial</div>
+      <div class="nav-divider"></div>
+      <div class="nav-item"><span class="nav-dot"></span>90-day plan</div>
+      <div class="nav-item"><span class="nav-dot"></span>Playbooks</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-text">ELIOS · Phase 2 prototype</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title">ELIOS · CEO Intelligence</div>
+        <div class="page-sub">Command center</div>
+      </div>
+      <div class="topbar-right">
+        <div class="live-badge"><span class="live-dot"></span>Live on connection</div>
+        <div class="topbar-date" id="today-date"></div>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Active pre-lit cases</div>
+        <div class="kpi-value">247</div>
+        <div class="kpi-sub kpi-up">&#8593; 12 from last week</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Demands sent · week</div>
+        <div class="kpi-value">18</div>
+        <div class="kpi-sub kpi-warn">Target 25/week</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">RFPs sent · week</div>
+        <div class="kpi-value">9</div>
+        <div class="kpi-sub kpi-up">&#8593; 3 vs prior week</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avg case age · days</div>
+        <div class="kpi-value">41</div>
+        <div class="kpi-sub kpi-warn">14 cases over 90 days</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Revenue from RFPs · YTD</div>
+        <div class="kpi-value" style="font-size:24px">$284K</div>
+        <div class="kpi-sub kpi-up">&#8593; 18% vs prior year</div>
+      </div>
+      <div class="kpi danger-border">
+        <div class="kpi-label">Smartsheet fill rate</div>
+        <div class="kpi-value kpi-danger">25%</div>
+        <div class="kpi-sub kpi-danger">RFP fields near zero</div>
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="card">
+        <div class="card-title">Cases per advocate</div>
+        <div class="bar-row"><div class="bar-name">Marla K.</div><div class="bar-track"><div class="bar-fill" style="width:82%;background:#C09132"></div></div><div class="bar-count">68</div></div>
+        <div class="bar-row"><div class="bar-name">James T.</div><div class="bar-track"><div class="bar-fill" style="width:73%;background:#C09132"></div></div><div class="bar-count">61</div></div>
+        <div class="bar-row"><div class="bar-name">Priya S.</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:#C09132"></div></div><div class="bar-count">54</div></div>
+        <div class="bar-row"><div class="bar-name">Arlyn D.</div><div class="bar-track"><div class="bar-fill" style="width:49%;background:#C09132"></div></div><div class="bar-count">41</div></div>
+        <div class="bar-row"><div class="bar-name" style="color:#F09595">Unassigned</div><div class="bar-track"><div class="bar-fill" style="width:28%;background:#E24B4A"></div></div><div class="bar-count" style="color:#F09595">23</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Case aging distribution</div>
+        <div class="aging-row"><div class="aging-label">0–30 days</div><span class="pill pill-green">142 cases</span></div>
+        <div class="aging-row"><div class="aging-label">31–60 days</div><span class="pill pill-green">67 cases</span></div>
+        <div class="aging-row"><div class="aging-label">61–90 days</div><span class="pill pill-amber">24 cases</span></div>
+        <div class="aging-row"><div class="aging-label">91–120 days</div><span class="pill pill-amber">10 cases</span></div>
+        <div class="aging-row"><div class="aging-label">120+ days</div><span class="pill pill-red">4 cases</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Active risk flags</div>
+      <div class="risk-list">
+        <div class="risk-item"><div class="rdot rdot-red"></div><div><div class="risk-title">23 cases unassigned — no advocate attached in Smartsheet</div><div class="risk-impact">Demand deadlines at risk · Immediate action required</div></div></div>
+        <div class="risk-item"><div class="rdot rdot-red"></div><div><div class="risk-title">Smartsheet RFP fields at 0% population — revenue data incomplete</div><div class="risk-impact">QuickBooks revenue figure is estimated until fields are populated</div></div></div>
+        <div class="risk-item"><div class="rdot rdot-amber"></div><div><div class="risk-title">4 cases past 120 days with no demand sent logged</div><div class="risk-impact">Potential statute of limitations exposure — review this week</div></div></div>
+        <div class="risk-item"><div class="rdot rdot-green"></div><div><div class="risk-title">Email routing system (Rami / Dalos) go-live in ~2 weeks</div><div class="risk-impact">ELIOS independent architecture review in progress before handoff</div></div></div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-left">ELIOS · eliosgroup.ai · Smartsheet + QuickBooks · Phase 2 prototype</div>
+      <div class="footer-right">Weeks 7–10 · Live data on Phase 2 build</div>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+</script>
+</body>
+</html>
